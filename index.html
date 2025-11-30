@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Configuración Jetson Orin Nano</title>
+    <link rel="shortcut icon" href="images/icono.png" type="image/x-icon">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0f172a; /* Slate 900 */
+            color: #e2e8f0; /* Slate 200 */
+        }
+        
+        .nvidia-green {
+            color: #76b900;
+        }
+        
+        .step-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        
+        .step-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(118, 185, 0, 0.1);
+        }
+
+        .code-block {
+            background-color: #1e293b;
+            border-left: 4px solid #76b900;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #76b900;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-slate-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-microchip text-3xl nvidia-green"></i>
+                    <span class="text-xl font-bold tracking-wide">Jetson<span class="nvidia-green">Lab</span> Setup</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#hardware" class="hover:text-white px-3 py-2 rounded-md text-sm font-medium">Hardware</a>
+                        <a href="#software" class="hover:text-white px-3 py-2 rounded-md text-sm font-medium">Software</a>
+                        <a href="#storage" class="hover:text-white px-3 py-2 rounded-md text-sm font-medium">Almacenamiento</a>
+                        <a href="#mounting" class="hover:text-white px-3 py-2 rounded-md text-sm font-medium">Montaje</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="relative overflow-hidden bg-slate-800 py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h1 class="text-4xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-6xl">
+                Guía de Configuración Inicial <span class="nvidia-green">Jetson Orin Nano</span>
+            </h1>
+            <p class="mt-6 max-w-2xl mx-auto text-xl text-slate-400">
+                Paso a paso: desde la instalación del SSD hasta la preparación del entorno para Inteligencia Artificial Generativa.
+            </p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-24">
+
+        <!-- Step 1: Hardware -->
+        <section id="hardware" class="scroll-mt-24">
+            <div class="border-l-4 border-slate-600 pl-6 mb-8">
+                <h2 class="text-3xl font-bold text-white">1. Instalación de Hardware</h2>
+                <p class="mt-2 text-slate-400">El primer paso es asegurar que el medio de arranque principal esté listo.</p>
+            </div>
+
+            <div class="bg-slate-800 rounded-xl overflow-hidden shadow-lg step-card p-6">
+                <div class="grid md:grid-cols-2 gap-8 items-center">
+                    <div>
+                        <h3 class="text-xl font-semibold text-white mb-4"><i class="fa-solid fa-memory nvidia-green mr-2"></i>Inserción de la Micro SD (Sistema Operativo)</h3>
+                        <p class="text-slate-300 mb-4">
+                            Localiza la ranura para tarjetas Micro SD situada justo debajo del módulo principal de la Jetson. Inserta la tarjeta Micro SD que contiene la imagen del sistema operativo (JetPack) previamente flasheada.
+                        </p>
+                        <div class="bg-blue-900/20 text-blue-200 p-4 rounded-lg text-sm border border-blue-800">
+                            <i class="fa-solid fa-circle-info mr-2"></i>
+                            <strong>Nota:</strong> Esta tarjeta contiene el sistema base necesario para arrancar el dispositivo por primera vez. El SSD NVMe se configurará posteriormente para almacenamiento masivo.
+                        </div>
+                    </div>
+                    <div class="relative group">
+                        <img src="images/jetson1.jpg" alt="Ranura Micro SD" class="rounded-lg shadow-xl w-full object-cover h-64 group-hover:opacity-90 transition">
+                        <span class="absolute bottom-2 right-2 bg-black/70 text-xs px-2 py-1 rounded">Fig 1. Detalle de la ranura Micro SD lista para arranque</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 2: First Boot & Updates -->
+        <section id="software" class="scroll-mt-24">
+            <div class="border-l-4 border-slate-600 pl-6 mb-8">
+                <h2 class="text-3xl font-bold text-white">2. Primer Arranque y Actualizaciones</h2>
+                <p class="mt-2 text-slate-400">Mantener el sistema al día es vital para la compatibilidad con JetPack.</p>
+            </div>
+
+            <div class="space-y-8">
+                <!-- Update Card -->
+                <div class="bg-slate-800 rounded-xl overflow-hidden shadow-lg step-card">
+                    <div class="md:flex">
+                        <div class="md:w-1/2">
+                            <img src="images/jetson2.jpg" alt="Software Updater" class="w-full h-full object-cover">
+                        </div>
+                        <div class="p-8 md:w-1/2 flex flex-col justify-center">
+                            <h3 class="text-xl font-semibold text-white mb-4">Actualización del Sistema</h3>
+                            <p class="text-slate-300">
+                                Una vez encendida y conectada a internet, Ubuntu detectará actualizaciones automáticamente. Ejecuta el <strong>Software Updater</strong> para instalar los últimos parches de seguridad y firmware de NVIDIA.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Web Resources Card -->
+                <div class="bg-slate-800 rounded-xl overflow-hidden shadow-lg step-card p-6">
+                    <h3 class="text-xl font-semibold text-white mb-6 text-center">Recursos de NVIDIA Jetson AI Lab</h3>
+                    <div class="grid md:grid-cols-3 gap-4">
+                        <div class="space-y-2">
+                            <img src="images/jetson3.jpg" alt="NVIDIA AI Lab Home" class="rounded-lg shadow-md hover:scale-105 transition duration-300">
+                            <p class="text-xs text-center text-slate-500">Página de Inicio</p>
+                        </div>
+                        <div class="space-y-2">
+                            <img src="images/jetson4.jpg" alt="Tutorials Introduction" class="rounded-lg shadow-md hover:scale-105 transition duration-300">
+                            <p class="text-xs text-center text-slate-500">Tutoriales de IA Generativa</p>
+                        </div>
+                        <div class="space-y-2">
+                            <img src="images/jetson5.jpg" alt="SSD Guide" class="rounded-lg shadow-md hover:scale-105 transition duration-300">
+                            <p class="text-xs text-center text-slate-500">Guía Específica SSD + Docker</p>
+                        </div>
+                    </div>
+                    <p class="mt-6 text-slate-300 text-center">
+                        Navegamos a la web de <strong>NVIDIA Jetson AI Lab</strong> y localizamos la guía "SSD + Docker". Seguiremos estos pasos para mover el sistema de archivos o configurar el almacenamiento extra.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Step 3: Storage Configuration -->
+        <section id="storage" class="scroll-mt-24">
+            <div class="border-l-4 border-slate-600 pl-6 mb-8">
+                <h2 class="text-3xl font-bold text-white">3. Configuración del Almacenamiento (Terminal)</h2>
+                <p class="mt-2 text-slate-400">Uso de la terminal para identificar, verificar y formatear el disco NVMe.</p>
+            </div>
+
+            <div class="space-y-12">
+                
+                <!-- Substep 3.1: Verification -->
+                <div class="relative">
+                    <div class="absolute -left-4 top-0 bottom-0 w-0.5 bg-gradient-to-b from-slate-600 to-transparent"></div>
+                    <h3 class="text-xl font-semibold text-white mb-4 flex items-center">
+                        <span class="bg-slate-700 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">3.1</span>
+                        Verificar conexión PCI
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-6 mb-8">
+                        <div>
+                            <p class="text-slate-300 mb-4">
+                                Abrimos la terminal y ejecutamos el comando <code>lspci</code> para listar los dispositivos conectados al bus PCI. Esto nos confirma que la Jetson reconoce físicamente el disco.
+                            </p>
+                            <div class="code-block p-4 rounded-md font-mono text-sm text-green-400 mb-4 shadow-inner">
+                                $ lspci
+                            </div>
+                            <p class="text-slate-400 text-sm">
+                                Busca una línea que diga "Non-Volatile memory controller".
+                            </p>
+                        </div>
+                        <div class="grid grid-rows-2 gap-2">
+                            <img src="images/jetson6.jpg" alt="Comando lspci" class="rounded-lg shadow-md border border-slate-700">
+                            <img src="images/jetson7.jpg" alt="Salida lspci" class="rounded-lg shadow-md border border-slate-700">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Substep 3.2: Identify Disk -->
+                <div class="relative">
+                    <div class="absolute -left-4 top-0 bottom-0 w-0.5 bg-gradient-to-b from-slate-600 to-transparent"></div>
+                    <h3 class="text-xl font-semibold text-white mb-4 flex items-center">
+                        <span class="bg-slate-700 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">3.2</span>
+                        Identificar la unidad
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-6 mb-8">
+                        <div class="order-2 md:order-1">
+                            <div class="grid grid-rows-2 gap-2">
+                                <img src="images/jetson8.jpg" alt="lsblk parte 1" class="rounded-lg shadow-md border border-slate-700">
+                                <img src="images/jetson9.jpg" alt="lsblk parte 2 con nvme" class="rounded-lg shadow-md border border-slate-700">
+                            </div>
+                        </div>
+                        <div class="order-1 md:order-2 flex flex-col justify-center">
+                            <p class="text-slate-300 mb-4">
+                                Usamos el comando <code>lsblk</code> para ver los dispositivos de bloque.
+                            </p>
+                            <div class="code-block p-4 rounded-md font-mono text-sm text-green-400 mb-4 shadow-inner">
+                                $ lsblk
+                            </div>
+                            <ul class="list-disc list-inside text-slate-300 space-y-2">
+                                <li><code>mmcblk0</code>: Generalmente es la tarjeta SD o eMMC donde está el sistema operativo.</li>
+                                <li><code class="text-yellow-400">nvme0n1</code>: Este es tu nuevo disco SSD. Nota que en la imagen 9 aparece con un tamaño de <strong>465.8G</strong>.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Substep 3.3: Format -->
+                <div class="relative">
+                    <div class="absolute -left-4 top-0 bottom-0 w-0.5 bg-gradient-to-b from-slate-600 to-transparent"></div>
+                    <h3 class="text-xl font-semibold text-white mb-4 flex items-center">
+                        <span class="bg-nvidia-green text-black font-bold w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">3.3</span>
+                        Formatear el Disco (ext4)
+                    </h3>
+                    <div class="bg-red-900/20 border border-red-800 rounded-lg p-4 mb-6 flex items-start">
+                        <i class="fa-solid fa-triangle-exclamation text-red-500 mt-1 mr-3"></i>
+                        <div>
+                            <h4 class="font-bold text-red-400">¡Advertencia!</h4>
+                            <p class="text-red-200 text-sm">El siguiente comando borrará TODOS los datos en el disco NVMe. Asegúrate de que es el disco correcto.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div>
+                            <p class="text-slate-300 mb-4">
+                                Finalmente, damos formato al disco con el sistema de archivos <strong>ext4</strong>, que es el estándar para Linux.
+                            </p>
+                            <div class="bg-slate-900 rounded-lg p-4 shadow-2xl border border-slate-700 font-mono text-sm group relative">
+                                <div class="flex justify-between text-slate-500 text-xs mb-2">
+                                    <span>terminal</span>
+                                    <button class="hover:text-white" onclick="navigator.clipboard.writeText('sudo mkfs.ext4 /dev/nvme0n1')">Copiar</button>
+                                </div>
+                                <span class="text-green-400">$</span> <span class="text-white">sudo mkfs.ext4 /dev/nvme0n1</span>
+                            </div>
+                            <p class="mt-4 text-slate-400 text-sm">
+                                El sistema pedirá la contraseña de administrador (sudo). Verás una salida similar a la imagen, indicando "done" al crear los inodos y el journal.
+                            </p>
+                        </div>
+                        <div>
+                            <img src="images/jetson10.jpg" alt="Formateo exitoso" class="rounded-lg shadow-xl border-2 border-slate-600 hover:border-nvidia-green transition duration-300">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Step 4: Mounting (New Section) -->
+        <section id="mounting" class="scroll-mt-24">
+            <div class="border-l-4 border-slate-600 pl-6 mb-8">
+                <h2 class="text-3xl font-bold text-white">4. Montaje y Persistencia</h2>
+                <p class="mt-2 text-slate-400">Ahora que el disco tiene formato, debemos conectarlo al sistema de archivos y asegurar que se mantenga conectado tras reiniciar.</p>
+            </div>
+
+            <div class="space-y-12">
+
+                <!-- Step 4.1: Create Directory and Mount -->
+                <div class="relative">
+                    <div class="absolute -left-4 top-0 bottom-0 w-0.5 bg-gradient-to-b from-slate-600 to-transparent"></div>
+                    <h3 class="text-xl font-semibold text-white mb-4 flex items-center">
+                        <span class="bg-slate-700 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">4.1</span>
+                        Crear directorio y Montar
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-6 mb-8">
+                        <div>
+                            <p class="text-slate-300 mb-4">
+                                Creamos una carpeta llamada <code>/ssd</code> que servirá como punto de acceso al disco. Luego, montamos manualmente el disco en esa carpeta para probar.
+                            </p>
+                            <div class="code-block p-4 rounded-md font-mono text-sm text-green-400 mb-4 shadow-inner space-y-2">
+                                <div>$ sudo mkdir /ssd</div>
+                                <div>$ sudo mount /dev/nvme0n1 /ssd</div>
+                            </div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <img src="images/jetson11.jpg" alt="Comandos mkdir y mount" class="rounded-lg shadow-md border border-slate-700">
+                            <img src="images/jetson12.jpg" alt="Detalle comandos" class="rounded-lg shadow-md border border-slate-700">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4.2: Get UUID -->
+                <div class="relative">
+                    <div class="absolute -left-4 top-0 bottom-0 w-0.5 bg-gradient-to-b from-slate-600 to-transparent"></div>
+                    <h3 class="text-xl font-semibold text-white mb-4 flex items-center">
+                        <span class="bg-slate-700 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">4.2</span>
+                        Obtener UUID del disco
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-6 mb-8">
+                        <div class="order-2 md:order-1">
+                            <div class="grid grid-rows-2 gap-2">
+                                <img src="images/jetson13.jpg" alt="lsblk -f salida" class="rounded-lg shadow-md border border-slate-700">
+                                <img src="images/jetson14.jpg" alt="Zoom al UUID" class="rounded-lg shadow-md border border-slate-700">
+                            </div>
+                        </div>
+                        <div class="order-1 md:order-2">
+                            <p class="text-slate-300 mb-4">
+                                Para que el montaje sea permanente y seguro (aunque cambie el nombre del dispositivo), usamos el <strong>UUID</strong>. Ejecuta <code>lsblk -f</code> y copia el código largo que aparece junto a <code>nvme0n1</code>.
+                            </p>
+                            <div class="code-block p-4 rounded-md font-mono text-sm text-green-400 mb-4 shadow-inner">
+                                $ lsblk -f
+                            </div>
+                            <p class="text-slate-400 text-sm">
+                                Ejemplo de UUID: <code>07b9c4b3-cdeb...</code>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4.3: Edit fstab -->
+                <div class="relative">
+                    <div class="absolute -left-4 top-0 bottom-0 w-0.5 bg-gradient-to-b from-slate-600 to-transparent"></div>
+                    <h3 class="text-xl font-semibold text-white mb-4 flex items-center">
+                        <span class="bg-nvidia-green text-black font-bold w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">4.3</span>
+                        Configurar Automontaje (fstab)
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-6 mb-8">
+                        <div>
+                            <p class="text-slate-300 mb-4">
+                                Editamos el archivo <code>/etc/fstab</code>. Añade una nueva línea al final con el UUID que copiaste, indicando que se monte en <code>/ssd</code> como <code>ext4</code>.
+                            </p>
+                            <div class="code-block p-4 rounded-md font-mono text-sm text-slate-300 mb-4 shadow-inner">
+                                <span class="text-slate-500"># Añadir al final del archivo:</span><br>
+                                UUID=<span class="text-yellow-400">TU-UUID-COPIADO</span> /ssd ext4 defaults 0 2
+                            </div>
+                            <p class="text-slate-300 mt-4">
+                                Finalmente, cambiamos los permisos para que tu usuario pueda escribir en el disco sin usar sudo todo el tiempo.
+                            </p>
+                            <div class="code-block p-4 rounded-md font-mono text-sm text-green-400 mb-4 shadow-inner mt-2">
+                                $ sudo chown ${USER}:${USER} /ssd
+                            </div>
+                        </div>
+                        <div class="grid grid-rows-2 gap-2">
+                            <img src="images/jetson15.jpg" alt="Editando fstab" class="rounded-lg shadow-md border border-slate-700">
+                            <img src="images/jetson16.jpg" alt="Comando chown" class="rounded-lg shadow-md border border-slate-700">
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Step 4.4: Dependencies -->
+                 <div class="relative">
+                    <div class="absolute -left-4 top-0 bottom-0 w-0.5 bg-gradient-to-b from-slate-600 to-transparent"></div>
+                    <h3 class="text-xl font-semibold text-white mb-4 flex items-center">
+                        <span class="bg-slate-700 text-white w-8 h-8 rounded-full flex items-center justify-center mr-3 text-sm">4.4</span>
+                        Instalar Dependencias FUSE
+                    </h3>
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="order-2 md:order-1">
+                            <div class="grid grid-rows-2 gap-2">
+                                <img src="images/jetson17.jpg" alt="Instalando libfuse2" class="rounded-lg shadow-md border border-slate-700">
+                                <img src="images/jetson18.jpg" alt="Confirmación apt install" class="rounded-lg shadow-md border border-slate-700">
+                            </div>
+                        </div>
+                        <div class="order-1 md:order-2">
+                            <p class="text-slate-300 mb-4">
+                                Muchas herramientas de IA en Jetson (como los contenedores AppImage) requieren librerías FUSE antiguas que no vienen por defecto en Ubuntu 22.04.
+                            </p>
+                            <div class="code-block p-4 rounded-md font-mono text-sm text-green-400 mb-4 shadow-inner">
+                                $ sudo apt install libfuse2 fuse3
+                            </div>
+                            <p class="text-slate-400 text-sm">
+                                Esto asegurará que herramientas como el "Jetson AI Lab" funcionen correctamente.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Final Steps -->
+        <section class="mt-24 bg-gradient-to-r from-slate-800 to-slate-900 rounded-2xl p-8 sm:p-12 text-center border border-slate-700">
+            <i class="fa-solid fa-check-circle text-5xl text-green-500 mb-6"></i>
+            <h2 class="text-3xl font-bold text-white mb-4">¡Configuración Inicial Completa!</h2>
+            <p class="text-xl text-slate-300 mb-8 max-w-3xl mx-auto">
+                Tu Jetson Orin Nano ahora tiene el hardware instalado, el software actualizado y un disco NVMe de alta velocidad montado automáticamente en <code>/ssd</code>.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center gap-4">
+                <button class="bg-[#76b900] hover:bg-[#6a9e00] text-black font-bold py-3 px-8 rounded-full transition duration-300">
+                    Siguiente paso: Instalar LM Studio
+                </button>
+                <a href="https://www.jetson-ai-lab.com/tips_ssd-docker.html" target="_blank" class="bg-slate-700 hover:bg-slate-600 text-white font-semibold py-3 px-8 rounded-full transition duration-300 inline-block">
+                    Ver Documentación Oficial
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-slate-900 border-t border-slate-800 mt-24 py-12">
+        <div class="max-w-7xl mx-auto px-4 text-center text-slate-500">
+            <p>&copy; 2023 Guía basada en documentación visual de laboratorio.</p>
+            <p class="text-sm mt-2">NVIDIA y Jetson son marcas registradas de NVIDIA Corporation.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
